@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghat Runner</title>
+<meta name="claude:search" content="An original multiplayer 3D racing game on a winding hill road through tea terraces, around a lake and past a small town. Race up to five friends with a room code, or computer rivals at three levels, over one to three laps, with a starting grid, live positions, slipstream, drifting, nitro and a results board. Also has free driving and timed laps.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="loading"><h1>Ghat Runner</h1><p>Building the hills…</p></div>
+
+<div class="mark" aria-hidden="true">Ghat Runner</div>
+<main id="menu">
+  <h1>Ghat Runner</h1>
+  <section class="car">
+    <button id="prev" aria-label="Previous car">‹</button>
+    <div><strong id="carName"></strong><span id="carKind"></span></div>
+    <button id="next" aria-label="Next car">›</button>
+  </section>
+  <div id="stats"></div>
+  <div id="paints" role="group" aria-label="Paint"></div>
+  <h2>Race</h2>
+  <div id="laps" class="seg" role="group" aria-label="Laps"></div>
+  <div id="rivals" class="seg" role="group" aria-label="Rivals"></div>
+  <button id="race1" class="main">Start race</button>
+  <h2 id="friendsTitle">Race your friends</h2>
+  <div id="lobby">
+    <input id="name" maxlength="14" placeholder="Your nickname" aria-label="Your nickname" autocomplete="off">
+    <button id="create">Create a room</button>
+    <div class="pair"><input id="joinCode" maxlength="7" placeholder="Room code" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="join">Join</button></div>
+  </div>
+  <div id="room" hidden>
+    <div class="pair"><output id="code"></output><button id="copy">Copy code</button></div>
+    <div id="crew"></div>
+    <button id="ready" class="main">I'm ready</button>
+    <div class="pair"><button id="raceAll">Start race now</button><button id="leave">Leave room</button></div>
+  </div>
+  <p id="roomNote" role="status"></p>
+  <claude-share></claude-share>
+  <h2>Weather</h2>
+  <div id="weather" role="group" aria-label="Weather"></div>
+  <h2>Without a race</h2>
+  <div class="pair even"><button id="drive">Free drive</button><button id="lap">Timed lap</button></div>
+  <p class="keys"><b>W A S D</b> drive, <b>Space</b> drift, <b>Shift</b> nitro, <b>C</b> camera, <b>M</b> map, <b>R</b> back to road, <b>H</b> horn, <b>L</b> lights, <b>B</b> look back, <b>Esc</b> menu</p>
+</main>
+
+<div id="hud">
+  <div id="tags"></div>
+  <canvas id="mini" width="220" height="220"></canvas>
+  <div id="dial"><b id="speed">0</b><span>km/h</span><i id="gear">N</i><div id="nitro"><span>Nitro</span></div><small id="total"></small></div>
+  <div id="drift" hidden><b id="driftNow"></b><span id="driftMult"></span></div>
+  <div id="board" hidden><div><b id="pos"></b><sup id="posOf"></sup></div><ol id="list"></ol></div>
+  <div id="lights" hidden><i></i><i></i><i></i></div>
+  <div id="wrong" hidden>Wrong way</div><div id="draft" hidden>Slipstream</div>
+  <div id="race" hidden><b id="raceTime"></b><pre id="raceInfo"></pre></div>
+  <div id="tools"><button id="menuBtn">Menu</button><button id="mapBtn">Map</button><button id="camBtn" class="t">View</button><button id="fixBtn" class="t">Reset</button></div>
+  <div id="pads"><button data-pad="turn:1" aria-label="Steer left">‹</button><button data-pad="turn:-1" aria-label="Steer right">›</button><button data-pad="nitro:1">Nitro</button><button data-pad="hand:1">Drift</button><button data-pad="brake:1">Brake</button><button data-pad="gas:1">Gas</button></div>
+</div>
+<div id="notice" role="status"></div>
+<div id="results" hidden role="dialog" aria-labelledby="place"><div><h2 id="place"></h2><ol id="table"></ol><button id="again" class="main">Race again</button><div class="pair even"><button id="look">Free drive</button><button id="toMenu">Menu</button></div></div></div>
+<div id="map" hidden><canvas id="chart" width="1000" height="1000"></canvas><p>Click anywhere on the road to travel there <button id="closeMap">Close map</button></p></div>
+<script type="module">
+import('./src/main.js').catch(e=>{console.error(e);const p=document.querySelector('#loading p');if(p)p.textContent='The game could not start. It needs a browser with WebGL 2. '+e.message})
+</script>
+</body>
+</html>
